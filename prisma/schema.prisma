@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model StudyPlan {
+  id        String   @id @default(cuid())
+  email     String?
+  target    String
+  level     String
+  roadmap   String
+  createdAt DateTime @default(now())
+}
+
+model WritingAttempt {
+  id         String   @id @default(cuid())
+  email      String?
+  topic      String?
+  inputText  String
+  feedback   String
+  createdAt  DateTime @default(now())
+}
+
+model SpeakingAttempt {
+  id         String   @id @default(cuid())
+  email      String?
+  transcript String
+  feedback   String
+  createdAt  DateTime @default(now())
+}
+
+model PaymentOrder {
+  id            String   @id @default(cuid())
+  email         String?
+  plan          String
+  orderCode     String?
+  checkoutUrl   String?
+  amount        Int
+  status        String   @default("pending")
+  payload       String?
+  createdAt     DateTime @default(now())
+}
